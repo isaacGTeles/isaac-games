@@ -1,1 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
+// 1. O @use deve ser SEMPRE a primeira linha
+@use '@angular/material' as mat;
+
+// 2. Definição do Tema (Corrigindo o erro de tipografia)
+$loja-games-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$cyan-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  typography: (
+    brand-family: 'Roboto',
+    plain-family: 'Roboto', // Alterado de font-family para plain-family
+  ),
+));
+
+// 3. Incluir os estilos base do Material
+@include mat.core();
+
+html {
+  // Aplica o tema em todo o projeto
+  @include mat.all-component-themes($loja-games-theme);
+}
+
+// 4. Bootstrap e Ícones (Sempre depois do @use)
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+}

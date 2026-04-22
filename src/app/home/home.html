@@ -1,0 +1,75 @@
+<div class="home-container">
+  <nav class="navbar navbar-dark glass-nav sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <mat-icon class="text-cyan me-2">videogame_asset</mat-icon>
+        <span class="fw-bold tracking-tight">ISAAC GAMES</span>
+      </a>
+      
+      <div class="d-flex align-items-center gap-3">
+        <button mat-icon-button class="text-white">
+          <mat-icon matBadge="2" matBadgeColor="warn">shopping_cart</mat-icon>
+        </button>
+        <button mat-button class="text-white-50" routerLink="/login">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-banner py-5 mb-5">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <span class="badge bg-info text-dark mb-2">NOVIDADE</span>
+          <h1 class="display-4 fw-bold text-white mb-3">Novos Mundos, <br> Novas <span class="text-cyan">Aventuras.</span></h1>
+          <p class="text-white-50 lead mb-4">Desenvolvido como projeto Senai </p>
+          <button mat-flat-button color="primary" class="px-4 py-4 fs-6">EXPLORAR CATÁLOGO</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h2 class="text-white fw-bold m-0">Jogos Senai</h2>
+      <a href="#" class="text-cyan text-decoration-none small">Ver todos</a>
+    </div>
+
+    <div class="row g-4">
+      @for (jogo of jogos; track jogo.id) {
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <mat-card class="game-card h-100 border-0">
+            <div class="img-wrapper">
+              <img mat-card-image [src]="jogo.imagem" [alt]="jogo.titulo">
+              <div class="overlay d-flex align-items-center justify-content-center">
+                <button mat-mini-fab color="primary">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </div>
+            </div>
+            
+            <mat-card-content class="pt-3 pb-2 bg-dark">
+              <h3 class="text-white fs-6 mb-1 text-truncate">{{jogo.titulo}}</h3>
+              <p class="text-secondary x-small mb-3">{{jogo.categoria}}</p>
+              
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-cyan fw-bold">R$ {{jogo.preco | number:'1.2-2'}}</span>
+                <button mat-icon-button class="text-white-50 btn-hover-cyan">
+                  <mat-icon>add_shopping_cart</mat-icon>
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+    </div>
+  </main>
+
+  <footer class="simple-footer">
+  <div class="container text-center py-4">
+    <p class="m-0 text-secondary">
+      Desenvolvido por <span class="text-cyan fw-bold">Isaac</span> &copy; 2026
+    </p>
+  </div>
+</footer>
+</div>
+

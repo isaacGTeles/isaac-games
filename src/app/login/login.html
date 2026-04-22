@@ -1,0 +1,47 @@
+<button mat-button routerLink="/home" color="primary">
+  <mat-icon>home</mat-icon>
+  Home
+</button>
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+  <div class="blob"></div>
+  <div class="blob blob-2"></div>
+  
+
+  <mat-card class="glass-card p-4">
+    <div class="text-center mb-4">
+      <div class="logo-container mx-auto mb-2">
+        <mat-icon class="logo-icon text-cyan">videogame_asset</mat-icon>
+      </div>
+      <h2 class="fw-bold text-white m-0 tracking-tight">ISAAC GAMES</h2>
+      <p class="text-cyan small opacity-75">LEVEL UP YOUR EXPERIENCE</p>
+    </div>
+
+    <mat-card-content>
+      <form class="d-flex flex-column gap-4">
+        <mat-form-field appearance="fill" class="modern-field">
+          <mat-label>Username</mat-label>
+          <input matInput placeholder="Seu usuário">
+          <mat-icon matSuffix class="opacity-50">person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="modern-field">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hide ? 'password' : 'text'">
+          <button mat-icon-button matSuffix (click)="hide = !hide" type="button">
+            <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <button mat-flat-button class="login-btn mt-2" routerLink="/home">
+          <span>SIGN IN</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <div class="d-flex justify-content-between mt-2 small">
+          <a href="#" class="text-decoration-none text-white-50 hover-cyan">Novo aqui?</a>
+          <a href="#" class="text-decoration-none text-white-50 hover-cyan">Esqueceu a senha?</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

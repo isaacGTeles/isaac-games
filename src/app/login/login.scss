@@ -1,0 +1,62 @@
+.login-wrapper {
+  height: 100vh;
+  background: #050505;
+  overflow: hidden;
+  position: relative;
+}
+
+// Efeito de luzes no fundo
+.blob {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(13, 202, 240, 0.2);
+  filter: blur(80px);
+  border-radius: 50%;
+  z-index: 0;
+  top: 10%;
+  left: 20%;
+}
+.blob-2 {
+  background: rgba(255, 193, 7, 0.1);
+  bottom: 10%;
+  right: 20%;
+}
+
+// Efeito de Vidro (Glassmorphism)
+.glass-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  z-index: 1;
+}
+
+.text-cyan { color: #0dcaf0; }
+
+.login-btn {
+  background: linear-gradient(45deg, #0dcaf0, #008cff) !important;
+  color: white !important;
+  height: 56px !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 0 20px rgba(13, 202, 240, 0.4);
+    transform: scale(1.02);
+  }
+}
+
+// Estilização customizada dos inputs do Material
+::ng-deep .modern-field {
+  .mat-mdc-text-field-wrapper {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px 12px 0 0 !important;
+  }
+  .mat-mdc-form-field-label { color: rgba(255,255,255,0.5) !important; }
+  input { color: white !important; }
+}
